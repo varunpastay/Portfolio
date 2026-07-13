@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'varunvarunpastay@gmail.com';
+    }
+
+    // One request doc per (visitor, project), id = "{uid}_{project}".
+    match /accessRequests/{requestId} {
+      allow create: if request.auth != null
+                    && requestId == request.auth.uid + '_' + request.resource.data.project
+                    && request.resource.data.requesterUid == request.auth.uid
+                    && request.resource.data.status == 'pending';
+
+      // A visitor may only read their own request; the admin may read any.
+      // A get on a not-yet-created doc must also be allowed (it just
+      // resolves to "not found" client-side) — otherwise Firestore treats
+      // the null `resource` on a nonexistent doc as a permission error.
+      allow get: if request.auth != null
+                 && (
+                   !exists(/databases/$(database)/documents/accessRequests/$(requestId))
+                   || resource.data.requesterUid == request.auth.uid
+                   || isAdmin()
+                 );
+
+      // Listing/querying the whole collection (the admin dashboard) is admin-only.
+      allow list: if isAdmin();
+
+      // Only the admin may change status (approve/deny).
+      allow update: if isAdmin();
+
+      allow delete: if false;
+    }
+
+    // The real demo URLs. A visitor can read one if the project is marked
+    // openAccess, OR if their own matching request has been approved.
+    // The admin can always read/write all.
+    match /demoLinks/{projectId} {
+      allow get: if isAdmin() || (
+        request.auth != null &&
+        exists(/databases/$(database)/documents/demoLinks/$(projectId)) &&
+        (
+          resource.data.openAccess == true ||
+          (
+            exists(/databases/$(database)/documents/accessRequests/$(request.auth.uid + '_' + projectId)) &&
+            get(/databases/$(database)/documents/accessRequests/$(request.auth.uid + '_' + projectId)).data.status == 'approved'
+          )
+        )
+      );
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varun Pastay — Java Developer</title>
+<meta name="description" content="Varun Pastay — Java Developer & Web Developer. Computer Science student building AI-powered systems and modern web applications.">
+<meta name="theme-color" content="#06070d">
+<!-- og:image/twitter:image use a relative path — once deployed, change to the full
+     https://yourdomain/your-image.jpeg URL, since most social crawlers require an
+     absolute URL to render a link preview image. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Varun Pastay — Java Developer">
+<meta property="og:description" content="Computer Science student building AI-powered systems and modern web applications with Java and JavaScript.">
+<meta property="og:image" content="your-image.jpeg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Varun Pastay — Java Developer">
+<meta name="twitter:description" content="Computer Science student building AI-powered systems and modern web applications with Java and JavaScript.">
+<meta name="twitter:image" content="your-image.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2306070d'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-mark">VARUN PASTAY</div>
+  <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+</div>
+
+<!-- BACKGROUND LAYERS -->
+<canvas id="bg-canvas"></canvas>
+<div class="gradient-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="noise"></div>
+<div class="cursor-spotlight" id="cursorSpotlight"></div>
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo"><span class="lg-br">&lt;</span><span class="lg-name">Varun Pastay</span><span class="lg-br">/&gt;</span><span class="lg-dot"></span></a>
+    <ul class="nav-links" id="nav-links">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="java_Resume.pdf" class="nav-resume-btn" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> Resume</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-container">
+    <div class="home-left">
+      <div class="hero-eyebrow">
+        <span class="dot-live"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">I'm <em id="typed-name"></em></h1>
+      <div class="hero-role">Java Developer <span class="role-sep">&</span> Web Developer</div>
+      <p class="hero-desc">Computer Science student at K.L.E Institute of Technology, building real-world applications with Java, modern web technologies, and AI-powered systems.</p>
+      <div class="hero-pills">
+        <span>Java</span><span>JavaScript</span><span>HTML/CSS</span><span>MySQL</span><span>Python</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary magnetic">View My Work <i class="fas fa-arrow-right"></i></a>
+        <a href="java_Resume.pdf" class="btn-ghost magnetic" target="_blank" rel="noopener">Download CV</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://linkedin.com/in/varunpastay" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/varunpastay" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+        <a href="https://leetcode.com/u/Varun_Pastay/" aria-label="LeetCode" target="_blank" rel="noopener noreferrer"><i class="fas fa-code"></i></a>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="photo-frame">
+        <img src="your-image.jpeg" alt="Varun Pastay">
+        <div class="photo-accent"></div>
+      </div>
+      <div class="stat-card stat-1"><span class="stat-num" data-count="4" data-suffix="+">0</span><span class="stat-lbl">Projects</span></div>
+      <div class="stat-card stat-2"><span class="stat-num" data-count="5" data-suffix="+">0</span><span class="stat-lbl">Technologies</span></div>
+      <div class="stat-card stat-3"><span class="stat-num" data-count="3" data-suffix="">0</span><span class="stat-lbl">Certificates</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll down <i class="fas fa-arrow-down"></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span><i class="fab fa-java"></i> Java</span>
+    <span><i class="fab fa-js"></i> JavaScript</span>
+    <span><i class="fab fa-html5"></i> HTML5</span>
+    <span><i class="fab fa-css3-alt"></i> CSS3</span>
+    <span><i class="fas fa-database"></i> MySQL</span>
+    <span><i class="fab fa-python"></i> Python</span>
+    <span><i class="fab fa-react"></i> React</span>
+    <span><i class="fab fa-git-alt"></i> Git</span>
+    <span><i class="fas fa-robot"></i> AI Tools</span>
+    <span><i class="fab fa-java"></i> Java</span>
+    <span><i class="fab fa-js"></i> JavaScript</span>
+    <span><i class="fab fa-html5"></i> HTML5</span>
+    <span><i class="fab fa-css3-alt"></i> CSS3</span>
+    <span><i class="fas fa-database"></i> MySQL</span>
+    <span><i class="fab fa-python"></i> Python</span>
+    <span><i class="fab fa-react"></i> React</span>
+    <span><i class="fab fa-git-alt"></i> Git</span>
+    <span><i class="fas fa-robot"></i> AI Tools</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-container">
+    <div class="section-label">01 — About</div>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Computer Science graduate</strong> with a strong foundation in Java and web development, and hands-on experience building scalable, efficient applications — from AI-based systems to security-focused tools like my Image Steganography project.</p>
+        <p>I'm looking for an entry-level software development role where I can apply my skills, keep growing as an engineer, and contribute to building solutions that make a real difference.</p>
+        <div class="about-meta">
+          <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Karnataka, India</div>
+          <div class="meta-item"><i class="fas fa-graduation-cap"></i> B.E. Computer Science, 2026</div>
+          <div class="meta-item"><i class="fas fa-envelope"></i> varunvarunpastay@gmail.com</div>
+        </div>
+      </div>
+      <div class="about-traits-col">
+        <div class="trait"><div class="trait-icon blue"><i class="fas fa-code"></i></div><div><strong>Frontend Dev</strong><p>HTML, CSS, JS, React</p></div></div>
+        <div class="trait"><div class="trait-icon green"><i class="fab fa-java"></i></div><div><strong>Java Developer</strong><p>OOP, Collections, JDBC</p></div></div>
+        <div class="trait"><div class="trait-icon violet"><i class="fas fa-database"></i></div><div><strong>Database</strong><p>MySQL, SQL queries</p></div></div>
+        <div class="trait"><div class="trait-icon orange"><i class="fas fa-users"></i></div><div><strong>Team Player</strong><p>Collaborative & adaptive</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section section-alt">
+  <div class="section-container">
+    <div class="section-label">02 — Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="edu-body">
+          <div class="edu-year">2022 – 2026</div>
+          <h3>Bachelor of Engineering (B.E.)</h3>
+          <div class="edu-field">Computer Science</div>
+          <div class="edu-inst">K.L.E Institute of Technology, Karnataka</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><i class="fas fa-school"></i></div>
+        <div class="edu-body">
+          <div class="edu-year">2020 – 2022</div>
+          <h3>Higher Secondary Education</h3>
+          <div class="edu-field">Science Stream</div>
+          <div class="edu-inst">Vishwachetana PU College, Karnataka</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-container">
+    <div class="section-label">03 — Skills</div>
+    <h2 class="section-title">What I Work With</h2>
+    <div class="skills-layout">
+      <div class="skills-bars-col">
+        <div class="skills-col-title">Proficiency</div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>Java</span><span>80%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>JavaScript</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>HTML5 / CSS3</span><span>95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>MySQL</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>Python</span><span>60%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="60"></div></div>
+        </div>
+      </div>
+      <div class="tools-col">
+        <div class="skills-col-title">Tools & Technologies</div>
+        <div class="tools-wrap">
+          <div class="tool-chip"><i class="fas fa-code" style="color:#4da3ff"></i> VS Code</div>
+          <div class="tool-chip"><i class="fab fa-github" style="color:#e6e8ee"></i> GitHub</div>
+          <div class="tool-chip"><i class="fab fa-react" style="color:#61DAFB"></i> ReactJS</div>
+          <div class="tool-chip"><i class="fab fa-java" style="color:#f89820"></i> Java</div>
+          <div class="tool-chip"><i class="fab fa-python" style="color:#4b9fe0"></i> Python</div>
+          <div class="tool-chip"><i class="fab fa-js" style="color:#F7DF1E"></i> JavaScript</div>
+          <div class="tool-chip"><i class="fab fa-html5" style="color:#E34F26"></i> HTML5</div>
+          <div class="tool-chip"><i class="fab fa-css3-alt" style="color:#1572B6"></i> CSS3</div>
+          <div class="tool-chip"><i class="fas fa-robot" style="color:#10a37f"></i> ChatGPT</div>
+          <div class="tool-chip"><i class="fas fa-brain" style="color:#CC785C"></i> Claude AI</div>
+          <div class="tool-chip"><i class="fas fa-magic" style="color:#7ea2ff"></i> Copilot</div>
+          <div class="tool-chip"><i class="fas fa-gem" style="color:#4da3ff"></i> Gemini</div>
+          <div class="tool-chip"><i class="fas fa-palette" style="color:#00C4CC"></i> Canva</div>
+          <div class="tool-chip"><i class="fas fa-layer-group" style="color:#c084fc"></i> Gamma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section section-alt">
+  <div class="section-container">
+    <div class="section-label">04 — Experience</div>
+    <h2 class="section-title">Work History</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3>Java Developer</h3>
+          <div class="exp-company">Dhee Coding Lab</div>
+        </div>
+        <div class="exp-badge">April 2026 – Present</div>
+      </div>
+      <p>Built a strong foundation in Core Java, covering OOP principles, exception handling, collections, and multi-threading. Developed proficiency in SQL including database design, complex queries, joins, and data manipulation using MySQL. Gained hands-on experience in frontend development using HTML, CSS, and JavaScript to build responsive and interactive web pages.</p>
+      <div class="exp-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Java</span><span>MySQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section projects-section">
+  <div class="section-container projects-intro">
+    <div class="section-label">05 — Projects</div>
+    <h2 class="section-title">Selected Work</h2>
+    <p class="projects-hint" id="projectsHint"><i class="fas fa-arrows-left-right"></i> Scroll to explore</p>
+  </div>
+  <div class="projects-pin-wrapper" id="projectsPinWrapper">
+    <div class="projects-track" id="projectsTrack">
+
+      <div class="project-item">
+        <div class="project-num">01</div>
+        <div class="project-header">
+          <div class="project-visual edu"><i class="fas fa-graduation-cap"></i></div>
+          <div class="project-info">
+            <h3>Student Learning Management System (SLMS)</h3>
+            <p>Full-stack LMS on core Java — no frameworks — with an automated OMR grading engine and Gemini-powered AI study tools.</p>
+          </div>
+        </div>
+        <div class="project-highlights">
+          <div class="ph-item"><strong>3</strong><span>Roles</span></div>
+          <div class="ph-item"><strong>30+</strong><span>Tables</span></div>
+          <div class="ph-item"><strong>AI</strong><span>Powered</span></div>
+          <div class="ph-item"><strong>OMR</strong><span>Grading</span></div>
+        </div>
+        <div class="project-tags">
+          <span>Java 17</span><span>Servlets/JSP</span><span>MySQL</span><span>Docker</span><span>Gemini AI</span><span>Bootstrap 5</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/varunpastay/Student-Learning-Management-System" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source</a>
+          <button class="demo-request-btn" data-project="lms" data-title="Student Learning Management System (SLMS)"><i class="fas fa-lock"></i> Request Demo Access</button>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">02</div>
+        <div class="project-header">
+          <div class="project-visual resto"><i class="fas fa-qrcode"></i></div>
+          <div class="project-info">
+            <h3>Restaurant QR Ordering & Management System</h3>
+            <p>Full-stack, no-login QR ordering platform on core Java — scan a table's QR to order, with live kitchen, billing, and admin dashboards.</p>
+          </div>
+        </div>
+        <div class="project-highlights">
+          <div class="ph-item"><strong>4</strong><span>Roles</span></div>
+          <div class="ph-item"><strong>16</strong><span>Tables</span></div>
+          <div class="ph-item"><strong>QR</strong><span>No Login</span></div>
+          <div class="ph-item"><strong>Live</strong><span>Tracking</span></div>
+        </div>
+        <div class="project-tags">
+          <span>Java 17</span><span>Servlets/JSP</span><span>MySQL</span><span>Docker</span><span>AJAX</span><span>Bootstrap 5</span>
+        </div>
+        <div class="project-links">
+          <button class="demo-request-btn" data-project="resto" data-title="Restaurant QR Ordering & Management System"><i class="fas fa-lock"></i> Request Demo Access</button>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">03</div>
+        <div class="project-header">
+          <div class="project-visual agri"><i class="fas fa-satellite"></i></div>
+          <div class="project-info">
+            <h3>AI-Based Satellite Imagery Analysis for Agriculture</h3>
+            <p>AI-powered system analyzing satellite imagery to monitor crop health, predict yields, and optimize agricultural practices using Google Gemini 1.5 Flash.</p>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>Python</span><span>FastAPI</span><span>Vanilla JS</span><span>Rasterio</span><span>NumPy</span><span>Gemini 1.5</span>
+        </div>
+        <div class="project-links">
+          <button class="demo-request-btn" data-project="agri" data-title="AI-Based Satellite Imagery Analysis for Agriculture"><i class="fas fa-lock"></i> Request Demo Access</button>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">04</div>
+        <div class="project-header">
+          <div class="project-visual steg"><i class="fas fa-lock"></i></div>
+          <div class="project-info">
+            <h3>Image Steganography</h3>
+            <p>Hiding secret data within digital images by subtly modifying pixel values without noticeable visual changes, using LSB encoding for secure data transmission.</p>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>FastAPI</span><span>Tailwind CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/varunpastay/Image-Steganography" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Source</a>
+          <button class="demo-request-btn" data-project="steg" data-title="Image Steganography"><i class="fas fa-lock"></i> Request Demo Access</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS REQUEST MODAL -->
+<div class="access-modal-backdrop" id="accessModalBackdrop">
+  <div class="access-modal" role="dialog" aria-modal="true" aria-label="Live demo access request">
+    <button class="access-modal-close" id="accessModalClose" aria-label="Close">&times;</button>
+    <div id="accessModalBody"></div>
+  </div>
+</div>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="section section-alt">
+  <div class="section-container">
+    <div class="section-label">06 — Recognition</div>
+    <h2 class="section-title">Certificates & Activities</h2>
+    <div class="recog-grid">
+      <div class="recog-col">
+        <div class="recog-subtitle">Certificates</div>
+        <div class="badge-grid">
+          <a class="badge-card" href="sql-certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="badge-icon" style="--c:#5b8cff"><i class="fas fa-database"></i></div>
+            <strong>Structured Query Language</strong>
+            <span>LCC Group of Institutions · 2025</span>
+          </a>
+          <a class="badge-card" href="python-ai-workshop-certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="badge-icon" style="--c:#4ade80"><i class="fab fa-python"></i></div>
+            <strong>Python Using AI Workshop</strong>
+            <span>AI for Techies · 2025</span>
+          </a>
+          <a class="badge-card" href="java-internship-certificate.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="badge-icon" style="--c:#f89820"><i class="fab fa-java"></i></div>
+            <strong>Java Internship Certificate</strong>
+            <span>Dhee Coding Lab · 2026</span>
+          </a>
+          <div class="badge-card">
+            <div class="badge-icon" style="--c:#c084fc"><i class="fas fa-layer-group"></i></div>
+            <strong>Full-Stack Web Development</strong>
+            <span>Udemy · 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="recog-col">
+        <div class="recog-subtitle">Achievements</div>
+        <div class="badge-grid">
+          <div class="badge-card">
+            <div class="badge-icon" style="--c:#f59e0b"><i class="fas fa-trophy"></i></div>
+            <strong>Hackathon — Top 5</strong>
+            <span>Buildthon 2024, CIT Gubbi</span>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon" style="--c:#38bdf8"><i class="fas fa-microchip"></i></div>
+            <strong>IoT Project — 1st Place</strong>
+            <span>KLEIT Hubballi Competition</span>
+          </div>
+          <div class="badge-card">
+            <div class="badge-icon" style="--c:#f472b6"><i class="fas fa-motorcycle"></i></div>
+            <strong>Travel & Riding Enthusiast</strong>
+            <span>Long-distance bike trips across India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect" class="section">
+  <div class="section-container">
+    <div class="section-label">07 — Connect</div>
+    <h2 class="section-title">Find Me Online</h2>
+    <div class="connect-row">
+      <a href="https://leetcode.com/u/Varun_Pastay/" class="connect-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-code" style="color:#f89820"></i><span>LeetCode</span></a>
+      <a href="https://www.hackerrank.com/profile/varunpastay" class="connect-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-briefcase" style="color:#e05c38"></i><span>HackerRank</span></a>
+      <a href="https://linkedin.com/in/varunpastay" class="connect-card" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" style="color:#4da3ff"></i><span>LinkedIn</span></a>
+      <a href="https://instagram.com/varun_pastay" class="connect-card" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="color:#e1306c"></i><span>Instagram</span></a>
+      <a href="https://github.com/varunpastay" class="connect-card" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" style="color:#e6e8ee"></i><span>GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="section-container">
+    <div class="section-label">08 — Contact</div>
+    <h2 class="section-title">Get In <em style="font-style:italic;background:var(--gradient-text);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:300;">Touch</em></h2>
+    <div class="contact-grid">
+      <div class="contact-form-box">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="contact-name" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" id="contact-email" placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="contact-subject" placeholder="Project enquiry / collaboration">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="contact-message" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <div id="contact-error"></div>
+        <div class="form-actions">
+          <button type="button" class="btn-send magnetic" onclick="sendEmail()"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <button type="button" class="btn-whatsapp magnetic" onclick="sendWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+        </div>
+      </div>
+      <div class="contact-info-box">
+        <h3>Contact Details</h3>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">varunvarunpastay@gmail.com</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-value">Karnataka, India</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div>
+            <div class="info-label">LinkedIn</div>
+            <div class="info-value">linkedin.com/in/varunpastay</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-brand">Varun Pastay<span>.</span></div>
+      <div class="footer-sub">Java Developer · Web Developer</div>
+    </div>
+    <div class="footer-center">© 2026 Varun Pastay. All rights reserved.</div>
+    <div class="footer-right">
+      <a href="https://linkedin.com/in/varunpastay" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/varunpastay" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+      <a href="https://instagram.com/varun_pastay" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="#home" class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("uicz0E_P_XyVTwgub");</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="three-bg.js"></script>
+<script src="script.js"></script>
+<script type="module" src="access.js"></script>
+</body>
+</html>

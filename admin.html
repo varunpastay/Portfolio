@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Access Requests</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2306070d'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EV%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:wght@600;700&family=Fira+Code:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin-page { max-width: 900px; margin: 0 auto; padding: 100px 24px 80px; position: relative; z-index: 2; }
+  .admin-login { max-width: 380px; margin: 140px auto; padding: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); backdrop-filter: blur(16px); text-align: left; }
+  .admin-login h2 { font-family: var(--font-display); margin-bottom: 22px; color: var(--ink); }
+  .admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+  .admin-topbar h2 { font-family: var(--font-display); color: var(--ink); font-size: 1.6rem; margin: 0; }
+  .admin-signout { background: none; border: 1px solid var(--border); color: var(--mid); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-family: var(--font-body); font-weight: 600; transition: all 0.2s; }
+  .admin-signout:hover { color: var(--ink); border-color: var(--border-2); }
+  .req-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; backdrop-filter: blur(16px); text-align: left; }
+  .req-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .req-badge { padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+  .req-badge.pending  { background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .req-badge.approved { background: rgba(34,197,94,0.14);  color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+  .req-badge.denied   { background: rgba(239,68,68,0.14);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .req-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .req-actions button { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); font-weight: 600; cursor: pointer; font-size: 0.82rem; font-family: var(--font-body); transition: all 0.2s; }
+  .req-actions button:disabled { opacity: 0.5; cursor: default; }
+  .req-actions .approve { border-color: rgba(34,197,94,0.4); color: #4ade80; }
+  .req-actions .approve:hover:not(:disabled) { background: rgba(34,197,94,0.15); }
+  .req-actions .deny { border-color: rgba(239,68,68,0.4); color: #f87171; }
+  .req-actions .deny:hover:not(:disabled) { background: rgba(239,68,68,0.15); }
+  .demo-links-panel { margin-top: 48px; }
+  .demo-links-panel h3 { font-family: var(--font-display); color: var(--ink); margin-bottom: 18px; font-size: 1.2rem; }
+  .demo-link-row {
+    display: flex; gap: 10px; margin-bottom: 10px; align-items: center; flex-wrap: wrap;
+    padding: 12px; border-radius: 10px; border: 1px solid transparent;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .demo-link-row.is-open { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.05); }
+  .demo-link-row label.field-label { width: 130px; flex-shrink: 0; font-size: 0.82rem; font-weight: 600; color: var(--mid); }
+  .demo-link-row input { flex: 1; min-width: 200px; }
+  .demo-link-row button { padding: 12px 18px; white-space: nowrap; }
+  .empty-note { color: var(--muted); font-size: 0.9rem; }
+
+  .open-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; flex-shrink: 0; }
+  .open-toggle input { display: none; }
+  .open-toggle .switch-track {
+    width: 38px; height: 22px; border-radius: 20px; background: var(--border);
+    position: relative; transition: background 0.25s; flex-shrink: 0;
+  }
+  .open-toggle .switch-thumb {
+    position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--muted); transition: transform 0.25s, background 0.25s;
+  }
+  .open-toggle input:checked + .switch-track { background: rgba(34,197,94,0.35); }
+  .open-toggle input:checked + .switch-track .switch-thumb { transform: translateX(16px); background: #4ade80; }
+  .open-toggle .switch-text { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .open-toggle input:checked ~ .switch-text { color: #4ade80; }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="gradient-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<div class="noise"></div>
+
+<div class="admin-page">
+  <div id="loginView" class="admin-login">
+    <h2>Admin Login</h2>
+    <div class="form-group"><label>Email</label><input type="email" id="admin-email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="admin-pass" placeholder="••••••••"></div>
+    <div id="admin-error" class="access-error"></div>
+    <button class="btn-primary" id="admin-login-btn" style="width:100%;justify-content:center;">Sign In</button>
+  </div>
+
+  <div id="dashView" style="display:none;">
+    <div class="admin-topbar">
+      <div>
+        <div class="section-label">Admin</div>
+        <h2>Access Requests</h2>
+      </div>
+      <button class="admin-signout" id="signout-btn">Sign Out</button>
+    </div>
+    <div id="requestsList"></div>
+
+    <div class="demo-links-panel">
+      <h3>Demo Links <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">toggle Open Access to skip approval entirely for that project</span></h3>
+
+      <div class="demo-link-row" id="row-lms">
+        <label class="field-label">Student LMS</label>
+        <input type="url" id="link-lms" placeholder="https://...">
+        <label class="open-toggle"><input type="checkbox" id="open-lms"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Open access</span></label>
+        <button class="btn-ghost" data-project="lms">Save</button>
+      </div>
+      <div class="demo-link-row" id="row-resto">
+        <label class="field-label">Restaurant QR</label>
+        <input type="url" id="link-resto" placeholder="https://...">
+        <label class="open-toggle"><input type="checkbox" id="open-resto"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Open access</span></label>
+        <button class="btn-ghost" data-project="resto">Save</button>
+      </div>
+      <div class="demo-link-row" id="row-agri">
+        <label class="field-label">Agriculture AI</label>
+        <input type="url" id="link-agri" placeholder="https://...">
+        <label class="open-toggle"><input type="checkbox" id="open-agri"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Open access</span></label>
+        <button class="btn-ghost" data-project="agri">Save</button>
+      </div>
+      <div class="demo-link-row" id="row-steg">
+        <label class="field-label">Steganography</label>
+        <input type="url" id="link-steg" placeholder="https://...">
+        <label class="open-toggle"><input type="checkbox" id="open-steg"><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-text">Open access</span></label>
+        <button class="btn-ghost" data-project="steg">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
